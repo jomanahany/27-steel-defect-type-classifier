@@ -1,0 +1,36 @@
+﻿16:40:22 === rescore
+16:40:31 rescore logreg baseline: macro-F1 0.7259 ± 0.0261
+16:40:35 rescore logreg tuned_best: macro-F1 0.7224 ± 0.0262
+16:40:36 rescore logreg tuned_1se: macro-F1 0.7227 ± 0.0260
+16:40:37 rescore rf baseline: macro-F1 0.7936 ± 0.0204
+16:40:50 rescore rf tuned_best: macro-F1 0.7969 ± 0.0222
+16:40:56 rescore lgbm baseline: macro-F1 0.8175 ± 0.0206
+16:41:00 rescore lgbm tuned_best: macro-F1 0.8243 ± 0.0236
+16:41:01 === curves
+16:41:10 curve lgbm num_leaves: done
+16:41:25 curve lgbm n_estimators: done
+16:41:32 curve lgbm min_child_samples: done
+16:42:00 curve rf min_samples_leaf: done
+16:42:26 curve rf max_features: done
+16:42:34 curve rf max_depth: done
+16:42:34 curve logreg alpha: done
+16:42:34 === calibrate
+16:42:35 calibrate logreg none: macro-F1 0.7227 log loss 0.7608 ECE 0.0535
+16:42:35 calibrate logreg sigmoid: macro-F1 0.7147 log loss 0.7677 ECE 0.0704
+16:42:36 calibrate logreg isotonic: macro-F1 0.7320 log loss 0.9013 ECE 0.0475
+16:42:36 calibrate logreg temperature: macro-F1 0.7225 log loss 0.7573 ECE 0.0551
+16:42:41 calibrate rf none: macro-F1 0.7969 log loss 0.6347 ECE 0.0926
+16:43:20 calibrate rf sigmoid: macro-F1 0.7869 log loss 0.6398 ECE 0.0954
+16:44:14 calibrate rf isotonic: macro-F1 0.7970 log loss 0.7254 ECE 0.0438
+16:45:07 calibrate rf temperature: macro-F1 0.7930 log loss 0.5879 ECE 0.0455
+16:45:13 calibrate lgbm none: macro-F1 0.8243 log loss 0.5222 ECE 0.0546
+16:45:29 calibrate lgbm sigmoid: macro-F1 0.8248 log loss 0.5280 ECE 0.0632
+16:45:46 calibrate lgbm isotonic: macro-F1 0.8255 log loss 0.6276 ECE 0.0412
+16:46:03 calibrate lgbm temperature: macro-F1 0.8258 log loss 0.5151 ECE 0.0452
+16:46:05 === grouped
+16:46:05 grouped logreg baseline: done
+16:46:06 grouped logreg tuned: done
+16:46:07 grouped rf baseline: done
+16:46:20 grouped rf tuned: done
+16:46:25 grouped lgbm baseline: done
+16:46:30 grouped lgbm tuned: done

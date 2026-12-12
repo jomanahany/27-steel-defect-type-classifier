@@ -1,0 +1,19 @@
+﻿17:16:12 === test
+17:16:13 test lgbm: macro-F1 0.8070
+17:16:14 test rf: macro-F1 0.8044
+17:16:14 test logreg: macro-F1 0.7478
+17:16:14 === shap
+.venv\Scripts\python.exe : Traceback (most recent call last):
+At line:1 char:444
++ ... lassifier"; .venv\Scripts\python.exe -W ignore scripts\run_phase6.py  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\level 3\machine learning\27_Steel_Defect_Type_Classifier\scripts\run_phase6.py", line 190, in <module>
+    stages[s]()
+    ~~~~~~~~~^^
+  File "D:\level 3\machine learning\27_Steel_Defect_Type_Classifier\scripts\run_phase6.py", line 174, in stage_shap
+    order = [list(pipe[-1].classes_).index(c) for c in E.LABELS]
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+ValueError: list.index(x): x not in list

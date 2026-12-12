@@ -1,0 +1,8 @@
+,spearman_rho,lgbm_top3,logreg_top3
+Pastry,0.6894465976952969,"Edges_Y_Index, Orientation_Index, Minimum_of_Luminosity","Edges_Y_Index, Orientation_Index, Minimum_of_Luminosity"
+Z_Scratch,0.43659771709967277,"TypeOfSteel_A300, Length_of_Conveyer, Steel_Plate_Thickness","TypeOfSteel_A300, Length_of_Conveyer, Maximum_of_Luminosity"
+K_Scatch,0.042363933736840394,"Steel_Plate_Thickness, Outside_X_Index, Log_X_Index","Log_Y_Index, Steel_Plate_Thickness, Orientation_Index"
+Stains,0.2047799001851644,"Pixels_Areas, Sum_of_Luminosity, Steel_Plate_Thickness","SigmoidOfAreas, Sum_of_Luminosity, Empty_Index"
+Dirtiness,0.5531349217139773,"Square_Index, Y_Minimum, X_Minimum","Square_Index, Edges_X_Index, Y_Minimum"
+Bumps,-0.3394098691151566,"Minimum_of_Luminosity, TypeOfSteel_A300, Log_Y_Index","TypeOfSteel_A300, Sum_of_Luminosity, Luminosity_Index"
+Other_Faults,0.01780416301209317,"Steel_Plate_Thickness, Length_of_Conveyer, Edges_Index","X_Perimeter, Orientation_Index, Edges_Y_Index"

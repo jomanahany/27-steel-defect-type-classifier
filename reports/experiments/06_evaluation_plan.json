@@ -1,0 +1,33 @@
+{
+ "written": "2026-12-11 17:15:50",
+ "versions": {
+  "python": "3.14.4",
+  "sklearn": "1.10.0",
+  "lightgbm": "4.7.0",
+  "shap": "0.54.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "scipy": "1.18.1"
+ },
+ "final_model": "lgbm tuned (05_selected.json) + CalibratedClassifierCV(temperature, StratifiedKFold(5, seed 42), ensemble=True)",
+ "references": "rf and logreg, tuned + temperature, same wrapper; reported for context only, never used to choose",
+ "fit_data": "all 1,552 training rows (split_indices.csv, seed 42)",
+ "test_use": "389 test rows predicted exactly once; predictions cached; the script refuses a second run",
+ "primary_metric": "macro-F1 over 7 fixed labels",
+ "secondary": [
+  "accuracy",
+  "weighted F1",
+  "macro precision/recall",
+  "per-class P/R/F1",
+  "confusion matrix",
+  "log loss",
+  "multiclass Brier",
+  "top-label ECE",
+  "macro OvR ROC-AUC"
+ ],
+ "uncertainty": "percentile bootstrap over test rows, 2000 resamples, seed 2027; paired bootstrap for model differences",
+ "comparison": "test estimate vs seed-2026 CV estimate (05_calibration_folds.csv); a test score inside the CV mean \u00b1 2 SD is treated as consistent",
+ "subgroups": "test rows whose production setting is absent from training (descriptive only; small n)",
+ "selective_prediction": "confidence thresholds reported descriptively; no threshold is chosen on test data",
+ "shap": "TreeExplainer on each of the 5 calibrated LightGBM sub-models (raw log-odds), multiplied by that sub-model's inverse temperature and averaged; fidelity to the calibrated probabilities is checked and reported"
+}

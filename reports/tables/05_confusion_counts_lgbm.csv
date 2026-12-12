@@ -1,0 +1,8 @@
+y_true,Pastry,Z_Scratch,K_Scatch,Stains,Dirtiness,Bumps,Other_Faults
+Pastry,86.3,0.3,0.0,0.0,0.0,15.0,24.3
+Z_Scratch,0.0,143.3,1.3,0.0,0.0,1.0,6.3
+K_Scatch,0.0,0.0,298.3,1.0,0.0,1.7,12.0
+Stains,0.0,0.0,0.0,54.7,0.0,1.0,2.3
+Dirtiness,2.3,0.0,0.0,0.0,33.7,3.0,5.0
+Bumps,13.3,0.7,0.0,0.3,0.7,234.3,71.7
+Other_Faults,30.7,8.7,4.7,2.7,2.3,98.7,390.3

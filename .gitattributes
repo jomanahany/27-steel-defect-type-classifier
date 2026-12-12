@@ -1,0 +1,2 @@
+# Store every file byte for byte, so that checksums and cached results match on every system.
+* -text

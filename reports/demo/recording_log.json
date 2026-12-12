@@ -1,0 +1,27 @@
+{
+ "video": "Project27_Demo.mp4",
+ "seconds": 326.0,
+ "frames_captured": 2890,
+ "scene_start_seconds": {
+  "s01_title": 0.0,
+  "s02_problem": 17.6,
+  "s03_model": 51.1,
+  "s04_app": 90.4,
+  "s04b_studio": 109.9,
+  "s05_result": 120.3,
+  "s06_shap": 136.0,
+  "s07_zscratch": 159.4,
+  "s08_ambiguous": 184.0,
+  "s09_batch": 200.9,
+  "s10_threshold": 224.2,
+  "s11_explain": 238.0,
+  "s11b_insights": 251.5,
+  "s12_model": 270.7,
+  "s12b_quality": 291.6,
+  "s13_close": 303.5,
+  "__end": 326.0
+ },
+ "voice": "Microsoft Zira Desktop",
+ "app_url": "http://localhost:8502",
+ "recorded": "2026-12-12 02:26"
+}

@@ -1,0 +1,35 @@
+{
+ "logreg": {
+  "variant": "tuned_1se",
+  "params": {
+   "alpha": 1.0,
+   "l1_ratio": 1.0
+  },
+  "reason": "1se - best = +0.0003, p = 0.986"
+ },
+ "rf": {
+  "variant": "tuned_best",
+  "params": {
+   "n_estimators": 600,
+   "min_samples_leaf": 2,
+   "max_features": 0.33,
+   "max_depth": 12,
+   "class_weight": "balanced_subsample"
+  },
+  "reason": "best is already the simplest within 1 SE"
+ },
+ "lgbm": {
+  "variant": "tuned_best",
+  "params": {
+   "subsample": 1.0,
+   "reg_lambda": 0.0,
+   "num_leaves": 16,
+   "n_estimators": 200,
+   "min_child_samples": 5,
+   "max_depth": 8,
+   "learning_rate": 0.03,
+   "colsample_bytree": 0.5
+  },
+  "reason": "best is already the simplest within 1 SE"
+ }
+}

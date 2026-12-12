@@ -1,0 +1,6 @@
+# Optional tooling used to produce the submission deliverables (not needed to run the app or notebooks).
+# Install with:  .venv\Scripts\python -m pip install -r requirements-dev.txt
+-r requirements.txt
+python-docx==1.2.0      # builds reports/final_report/FINAL_REPORT.docx
+playwright==1.66.0      # drives Microsoft Edge to record the demo video (no browser download needed)
+imageio-ffmpeg==0.8.2   # bundled ffmpeg binary: muxes narration audio and subtitles into the video

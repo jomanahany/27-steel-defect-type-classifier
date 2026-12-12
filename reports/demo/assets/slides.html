@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SteelVision AI demo slides</title>
+<style>
+  :root { --ink:#f2f4f6; --muted:#a3adb8; --accent:#ff8a3d; --line:#2a323b; --bg:#0b0d10; --soft:#1a1f26; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html,body { width:1600px; height:900px; background:linear-gradient(118deg,#1b2028 0%,#0e1115 48%,#14181e 100%); color:var(--ink);
+              font-family:"Segoe UI", "Helvetica Neue", Arial, sans-serif; overflow:hidden; }
+  .slide { display:none; width:1600px; height:900px; padding:80px 110px; position:relative; }
+  .slide.on { display:block; }
+  .kicker { color:var(--accent); font-weight:600; font-size:26px; }
+  h1, h2 { font-family:Bahnschrift, "Segoe UI", sans-serif; }
+  h1 em { font-style:normal; color:var(--accent); }
+  .slide::before { content:""; position:absolute; left:0; top:0; bottom:0; width:8px; background:#f26a1b; }
+  h1 { font-size:112px; line-height:1.1; margin:22px 0 18px; font-weight:700; }
+  h2 { font-size:50px; margin:14px 0 34px; font-weight:700; }
+  p.lead { font-size:30px; color:var(--muted); max-width:1250px; line-height:1.45; }
+  ul { list-style:none; }
+  li { font-size:30px; line-height:1.4; margin:0 0 20px; padding-left:38px; position:relative; }
+  li::before { content:""; position:absolute; left:0; top:15px; width:14px; height:14px; border-radius:4px; background:var(--accent); }
+  b { font-weight:650; }
+  .bar { position:absolute; left:110px; right:110px; bottom:60px; border-top:2px solid var(--line); padding-top:16px;
+         display:flex; justify-content:space-between; color:var(--muted); font-size:20px; }
+  .grid { display:grid; grid-template-columns: 1fr 1fr; gap:60px; align-items:start; }
+  table { border-collapse:collapse; font-size:27px; width:100%; }
+  th, td { text-align:left; padding:12px 16px; border-bottom:1px solid var(--line); }
+  th { color:var(--muted); font-weight:600; font-size:22px; }
+  td.num { font-variant-numeric: tabular-nums; }
+  tr.hl td { background:var(--soft); font-weight:650; }
+  img.fig { width:100%; border:1px solid var(--line); border-radius:10px; }
+  .tiles { display:flex; gap:28px; margin:10px 0 40px; }
+  .tile { flex:1; background:var(--soft); border-radius:14px; padding:26px 30px; }
+  .tile .v { font-size:56px; font-weight:700; }
+  .tile .l { font-size:22px; color:var(--muted); margin-top:6px; }
+  .note { font-size:22px; color:var(--muted); margin-top:18px; }
+</style>
+</head>
+<body>
+
+<section class="slide" id="s1">
+  <div style="margin-top:150px">
+    <div class="kicker">Machine Learning Project · Project 27</div>
+    <h1>SteelVision <em>AI</em></h1>
+    <p class="lead">Intelligent steel quality control and defect intelligence: the Steel Defect Type Classifier sorts steel-plate surface defects
+      into seven fault types from 27 inspection measurements.</p>
+  </div>
+  <div class="bar"><span>Demonstration of the working Streamlit application</span><span>UCI Steel Plates Faults · CC BY 4.0</span></div>
+</section>
+
+<section class="slide" id="s2">
+  <div class="kicker">The problem</div>
+  <h2>Why classify defects automatically?</h2>
+  <ul>
+    <li>An inspection system measures every detected defect: <b>geometry, luminosity, steel type, plate thickness and shape indices</b>.</li>
+    <li>Quality-control staff must sort each defect into one of <b>7 fault types</b>: Pastry, Z_Scratch, K_Scatch, Stains, Dirtiness, Bumps, Other_Faults.</li>
+    <li>Data: <b>1,941 plates</b>, 27 numeric features, imbalanced classes (673 vs 55 plates).</li>
+    <li>Goal: an accurate classifier with <b>trustworthy probabilities</b> and <b>explanations</b>, used as decision support. The inspector keeps the final say.</li>
+  </ul>
+  <div class="bar"><span>Tabular data: gradient boosting, not image models</span><span>Primary metric: macro-F1</span></div>
+</section>
+
+<section class="slide" id="s3">
+  <div class="kicker">Model and evaluation</div>
+  <h2>Tuned LightGBM with temperature scaling</h2>
+  <div class="grid">
+    <div>
+      <table>
+        <tr><th>Model</th><th>Test macro-F1</th><th>Accuracy</th></tr>
+        <tr class="hl"><td>LightGBM (deployed)</td><td class="num">0.807</td><td class="num">0.781</td></tr>
+        <tr><td>Random Forest</td><td class="num">0.804</td><td class="num">0.774</td></tr>
+        <tr><td>Logistic Regression</td><td class="num">0.748</td><td class="num">0.730</td></tr>
+      </table>
+      <p class="note">Three models compared on identical cross-validation folds. Selection by validation (macro-F1 0.826),
+        then a single evaluation on 389 held-out plates. 95 % CI for the deployed model: 0.755 to 0.848.</p>
+      <ul style="margin-top:30px">
+        <li>Calibrated: test calibration error 0.038.</li>
+        <li>Hardest classes: Pastry, Bumps, Other_Faults.</li>
+      </ul>
+    </div>
+    <div><img class="fig" src="confusion_app.png" alt="Test confusion matrix"></div>
+  </div>
+</section>
+
+<section class="slide" id="s4">
+  <div class="kicker">Summary</div>
+  <h2>What the demonstration showed</h2>
+  <ul>
+    <li><b>Predictions with calibrated confidence</b>, a runner-up, and a SHAP explanation for any fault type.</li>
+    <li><b>Batch review queue</b>: confident plates are auto-sorted; uncertain plates and unseen production settings go to an inspector.</li>
+    <li><b>Limitations</b>: Pastry, Bumps and Other_Faults overlap; valid for known production settings; rare classes have few test plates.</li>
+    <li>Everything is reproducible: notebooks 01–06, 50 automated tests, final report and audit.</li>
+  </ul>
+  <div class="bar"><span>SteelVision AI · Project 27, Steel Defect Type Classifier</span><span>Thank you</span></div>
+</section>
+
+<script>
+  const n = new URLSearchParams(location.search).get("s") || "1";
+  document.getElementById("s" + n).classList.add("on");
+</script>
+</body>
+</html>

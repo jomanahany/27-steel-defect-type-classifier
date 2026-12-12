@@ -1,0 +1,26 @@
+﻿16:36:42 === tune
+16:36:58 tune logreg: 33 candidates x 5 folds in 16s; best 0.7306
+16:39:08 tune rf: 40 candidates x 5 folds in 130s; best 0.7956
+16:39:36 tune lgbm: 60 candidates x 5 folds in 28s; best 0.8292
+16:39:36 === rescore
+16:39:36 rescore logreg baseline: macro-F1 0.7259 ± 0.0261
+16:39:36 rescore logreg tuned_best: macro-F1 0.7224 ± 0.0262
+16:39:36 rescore logreg tuned_1se: macro-F1 0.7227 ± 0.0260
+16:39:37 rescore rf baseline: macro-F1 0.7936 ± 0.0204
+.venv\Scripts\python.exe : Traceback (most recent call last):
+At line:1 char:444
++ ... lassifier"; .venv\Scripts\python.exe -W ignore scripts\run_phase5.py  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\level 3\machine learning\27_Steel_Defect_Type_Classifier\scripts\run_phase5.py", line 211, in <module>
+    stages[s]()
+    ~~~~~~~~~^^
+  File "D:\level 3\machine learning\27_Steel_Defect_Type_Classifier\scripts\run_phase5.py", line 100, in stage_rescore
+    f, o = E.run_cv(pipe(model, params), X, y, splits, V.N_SPLITS,
+                    ~~~~^^^^^^^^^^^^^^^
+  File "D:\level 3\machine learning\27_Steel_Defect_Type_Classifier\scripts\run_phase5.py", line 51, in pipe
+    return M.make_pipeline(model, FS, WEIGHT[model], **{**T.FIXED[model], **p})
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: make_pipeline() got multiple values for argument 'class_weight'

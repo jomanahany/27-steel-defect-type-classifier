@@ -1,0 +1,21 @@
+check,n_violations,rule
+one fault label per row,0,sum of 7 fault flags == 1
+one steel type per row,0,A300 + A400 == 1
+X_Minimum <= X_Maximum,0,bounding box ordered
+Y_Minimum <= Y_Maximum,0,bounding box ordered
+Min lum <= Max lum,0,luminosity ordered
+Pixels_Areas > 0,0,defect has area
+Perimeters > 0,0,defect has extent
+Thickness > 0,0,physical thickness
+"Luminosity in [0, 255]",0,8-bit grey levels
+X_Maximum <= Length_of_Conveyer,0,defect lies within conveyor width
+LogOfAreas == log10(Pixels_Areas),0,|diff| <= 1e-3
+Pixels_Areas <= bounding-box area,0,area fits its box (inclusive pixels)
+"Edges_Index in [0, 1]",0,documented ratio/sigmoid
+"Empty_Index in [0, 1]",0,documented ratio/sigmoid
+"Square_Index in [0, 1]",0,documented ratio/sigmoid
+"Outside_X_Index in [0, 1]",0,documented ratio/sigmoid
+"Edges_X_Index in [0, 1]",0,documented ratio/sigmoid
+"Edges_Y_Index in [0, 1]",0,documented ratio/sigmoid
+"Outside_Global_Index in [0, 1]",0,documented ratio/sigmoid
+"SigmoidOfAreas in [0, 1]",0,documented ratio/sigmoid

@@ -1,0 +1,26 @@
+[theme]
+# SteelVision AI: graphite, steel and one orange accent. Same values as app/components/theme.py.
+base = "dark"
+primaryColor = "#F26A1B"
+backgroundColor = "#0B0D10"
+secondaryBackgroundColor = "#1A1F26"
+textColor = "#F2F4F6"
+borderColor = "#2B323B"
+dataframeBorderColor = "#2B323B"
+dataframeHeaderBackgroundColor = "#1A1F26"
+headingFont = "Bahnschrift, 'DIN Alternate', 'Segoe UI Variable Display', 'Segoe UI', sans-serif"
+baseRadius = "4px"
+showWidgetBorder = true
+
+[theme.sidebar]
+backgroundColor = "#101318"
+secondaryBackgroundColor = "#1A1F26"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "viewer"
+
+[server]
+maxUploadSize = 20

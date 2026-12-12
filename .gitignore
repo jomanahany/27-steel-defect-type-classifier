@@ -1,0 +1,48 @@
+# --- Python / tooling -------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- Editors and OS ---------------------------------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
+
+# --- Logs and temporary files -----------------------------------------------
+*.log
+*.tmp
+
+# --- Secrets (never commit) -------------------------------------------------
+.env
+.env.*
+.streamlit/secrets.toml
+
+# --- Root copy of the report (the maintained one is in reports/final_report/) --
+/FINAL_REPORT.pdf
+
+# --- Course documents (owned by the university) -----------------------------
+docs/university/
+
+# --- Large or reproducible artefacts -----------------------------------------
+# Reference models are reproducible (scripts/run_phase6.py fit) and too large for GitHub (RF about 126 MB).
+# Only the deployed model, models/lgbm_temperature.joblib (about 13 MB), is versioned: the app needs it.
+models/rf_temperature.joblib
+models/logreg_temperature.joblib
+
+# Submission package is built locally from the repository (scripts/build_submission.py)
+submission/
+*.zip
+# ...except the original UCI download (0.1 MB)
+!data/raw/steel_plates_faults.zip
+
+# Note: the raw UCI data (CC BY 4.0, about 0.4 MB), the cached experiment results and the demo video
+# (about 26 MB) are versioned on purpose so that every reported number and the demo can be checked.

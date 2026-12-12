@@ -1,0 +1,23 @@
+﻿17:16:34 === shap
+17:16:37 shap test: (389, 23, 7)
+17:16:41 shap train: (1552, 23, 7)
+17:16:41 === bootstrap
+.venv\Scripts\python.exe : Traceback (most recent call last):
+At line:1 char:444
++ ... lassifier"; .venv\Scripts\python.exe -W ignore scripts\run_phase6.py  ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "D:\level 3\machine learning\27_Steel_Defect_Type_Classifier\scripts\run_phase6.py", line 192, in <module>
+    stages[s]()
+    ~~~~~~~~~^^
+  File "D:\level 3\machine learning\27_Steel_Defect_Type_Classifier\scripts\run_phase6.py", line 149, in 
+stage_bootstrap
+    bs = bootstrap(pd.read_csv(EXP / "06_test_predictions.csv"))
+  File "D:\level 3\machine learning\27_Steel_Defect_Type_Classifier\scripts\run_phase6.py", line 138, in bootstrap
+    pc = E.per_class_table(s.y_true.values, s.y_pred.values).set_index("class")
+  File "D:\level 3\machine learning\27_Steel_Defect_Type_Classifier\.venv\Lib\site-packages\pandas\core\frame.py", 
+line 7891, in set_index
+    raise KeyError(f"None of {missing} are in the columns")
+KeyError: "None of ['class'] are in the columns"

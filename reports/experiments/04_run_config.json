@@ -1,0 +1,124 @@
+{
+ "date": "2026-12-11",
+ "python": "3.14.4",
+ "sklearn": "1.10.0",
+ "lightgbm": "4.7.0",
+ "numpy": "2.5.5",
+ "pandas": "3.1.2",
+ "scipy": "1.18.1",
+ "random_state": 42,
+ "primary_cv": "RepeatedStratifiedKFold(5, 3, random_state=42)",
+ "grouped_cv": "StratifiedGroupKFold(5, shuffle=True) seeds 42,43,44; groups=conveyor|thickness|steel",
+ "primary_split_hash": "e477b6d7d3d0727b",
+ "n_train_rows": 1552,
+ "configs": [
+  {
+   "model": "logreg",
+   "feature_set": "full",
+   "class_weight": null,
+   "estimator": "LogisticRegression(max_iter=5000, random_state=42)"
+  },
+  {
+   "model": "logreg",
+   "feature_set": "full",
+   "class_weight": "balanced",
+   "estimator": "LogisticRegression(class_weight='balanced', max_iter=5000, random_state=42)"
+  },
+  {
+   "model": "logreg",
+   "feature_set": "reduced",
+   "class_weight": null,
+   "estimator": "LogisticRegression(max_iter=5000, random_state=42)"
+  },
+  {
+   "model": "logreg",
+   "feature_set": "reduced",
+   "class_weight": "balanced",
+   "estimator": "LogisticRegression(class_weight='balanced', max_iter=5000, random_state=42)"
+  },
+  {
+   "model": "logreg",
+   "feature_set": "reduced_eng",
+   "class_weight": null,
+   "estimator": "LogisticRegression(max_iter=5000, random_state=42)"
+  },
+  {
+   "model": "logreg",
+   "feature_set": "reduced_eng",
+   "class_weight": "balanced",
+   "estimator": "LogisticRegression(class_weight='balanced', max_iter=5000, random_state=42)"
+  },
+  {
+   "model": "rf",
+   "feature_set": "full",
+   "class_weight": null,
+   "estimator": "RandomForestClassifier(n_jobs=-1, random_state=42)"
+  },
+  {
+   "model": "rf",
+   "feature_set": "full",
+   "class_weight": "balanced",
+   "estimator": "RandomForestClassifier(class_weight='balanced', n_jobs=-1, random_state=42)"
+  },
+  {
+   "model": "rf",
+   "feature_set": "reduced",
+   "class_weight": null,
+   "estimator": "RandomForestClassifier(n_jobs=-1, random_state=42)"
+  },
+  {
+   "model": "rf",
+   "feature_set": "reduced",
+   "class_weight": "balanced",
+   "estimator": "RandomForestClassifier(class_weight='balanced', n_jobs=-1, random_state=42)"
+  },
+  {
+   "model": "rf",
+   "feature_set": "reduced_eng",
+   "class_weight": null,
+   "estimator": "RandomForestClassifier(n_jobs=-1, random_state=42)"
+  },
+  {
+   "model": "rf",
+   "feature_set": "reduced_eng",
+   "class_weight": "balanced",
+   "estimator": "RandomForestClassifier(class_weight='balanced', n_jobs=-1, random_state=42)"
+  },
+  {
+   "model": "lgbm",
+   "feature_set": "full",
+   "class_weight": null,
+   "estimator": "LGBMClassifier(n_jobs=-1, random_state=42, verbose=-1)"
+  },
+  {
+   "model": "lgbm",
+   "feature_set": "full",
+   "class_weight": "balanced",
+   "estimator": "LGBMClassifier(class_weight='balanced', n_jobs=-1, random_state=42, verbose=-1)"
+  },
+  {
+   "model": "lgbm",
+   "feature_set": "reduced",
+   "class_weight": null,
+   "estimator": "LGBMClassifier(n_jobs=-1, random_state=42, verbose=-1)"
+  },
+  {
+   "model": "lgbm",
+   "feature_set": "reduced",
+   "class_weight": "balanced",
+   "estimator": "LGBMClassifier(class_weight='balanced', n_jobs=-1, random_state=42, verbose=-1)"
+  },
+  {
+   "model": "lgbm",
+   "feature_set": "reduced_eng",
+   "class_weight": null,
+   "estimator": "LGBMClassifier(n_jobs=-1, random_state=42, verbose=-1)"
+  },
+  {
+   "model": "lgbm",
+   "feature_set": "reduced_eng",
+   "class_weight": "balanced",
+   "estimator": "LGBMClassifier(class_weight='balanced', n_jobs=-1, random_state=42, verbose=-1)"
+  }
+ ]
+}
