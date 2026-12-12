@@ -25,7 +25,13 @@ The app opens at http://localhost:8501. Stop it with Ctrl+C.
 | Config | `.streamlit/config.toml`: dark SteelVision theme, viewer toolbar, 20 MB upload limit, no usage statistics. |
 
 ## 3. Put the project on GitHub (your account, your decision)
-Git is **not installed** on this machine. Installing it changes the system, so it was left to you.
+**Done on 2026-12-12:** the project is in the private repository https://github.com/jomanahany/27-steel-defect-type-classifier. To upload later changes:
+```powershell
+git add -A
+git commit -m "Describe the change"
+git push
+```
+The steps below show how to set this up again on another computer or account.
 
 1. **Install Git** (once), then open a new PowerShell window:
    ```powershell

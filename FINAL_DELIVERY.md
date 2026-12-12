@@ -1,6 +1,6 @@
 # Final delivery: SteelVision AI (Project 27)
 
-_Checked on 2026-12-12. The GitHub section is updated when the upload is done._
+_Checked on 2026-12-12._
 
 ## What was delivered
 | Item | Where |
@@ -39,7 +39,7 @@ The redesign touched the app, its theme, tests and documents. These stayed the s
 | Secrets | No keys, tokens, passwords, e-mail addresses or personal paths found in the project files |
 
 ## GitHub
-**Not uploaded yet.** Git and GitHub CLI are not installed on this computer, and installing them needs the owner's approval. The planned repository is `27-steel-defect-type-classifier`, private, under `github.com/jomanahany`.
+**Uploaded on 2026-12-12** to a private repository: https://github.com/jomanahany/27-steel-defect-type-classifier
 
 Not included in the repository: the virtual environment, caches, the submission package, two large reference models that a script recreates, and the university's course PDFs.
 
@@ -52,4 +52,4 @@ Not included in the repository: the virtual environment, caches, the submission 
 ## Left for the author
 - Fill in the name, ID and supervisor on the report's title page.
 - Choose a code licence, if one is wanted.
-- Decide whether the repository should ever be public.
+- The repository is private. Teammates and the supervisor need to be invited on GitHub to see it. Making it public is the owner's decision.

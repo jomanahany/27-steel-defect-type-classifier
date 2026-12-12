@@ -15,11 +15,13 @@ _Last updated: 2026-12-12 (SteelVision AI redesign)_
 | Final documentation and report | ✅ Complete |
 | Independent final audit | ✅ Approved by the user (`FINAL_AUDIT.md`) |
 | Submission package | ✅ Built (`submission/`), see below |
-| GitHub / Streamlit Cloud | ⏳ Prepared; publishing waits for the user (waits for approval to install Git) |
+| GitHub | ✅ Uploaded to a private repository |
+| Streamlit Cloud | ⏳ Prepared, optional; needs the owner's account |
 
 ## Progress record (for resuming after an interruption)
 **Last completed step (2026-12-12):** redesign, demo video, report, package and final checks are done.
-**Next step:** upload to a private GitHub repository. It waits for the owner's approval to install Git and GitHub CLI.
+**Uploaded** to a private GitHub repository: https://github.com/jomanahany/27-steel-defect-type-classifier
+**Next step:** the owner fills in the title page of the report.
 
 To resume:
 1. Run `.venv\Scripts\python scripts\check_project.py`. It checks the files, model, packages, notebooks, links, secrets and tests in about a minute.
@@ -57,7 +59,6 @@ To resume:
 ## Open points (need the user)
 - **Title page:** the report has placeholders for student name, ID and supervisor. Fill them in the DOCX, then save as PDF from Word (or rerun `scripts/build_report.py` after editing `FINAL_REPORT.md`).
 - **Demo voice:** the video uses a synthetic Windows voice. If the course expects your own voice, record over it using `reports/demo/assets/narration.json` as the script.
-- **GitHub:** install Git and push to a private repository (`docs/DEPLOYMENT.md` §3). Not done: it needs a system-wide install and your account.
 - **Streamlit Cloud:** deploy from that repository (`docs/DEPLOYMENT.md` §4). Not done: it needs your account and publishes the app.
 - **Licence** for the code: your choice.
 
