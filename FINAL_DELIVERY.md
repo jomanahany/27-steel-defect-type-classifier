@@ -39,7 +39,7 @@ The redesign touched the app, its theme, tests and documents. These stayed the s
 | Secrets | No keys, tokens, passwords, e-mail addresses or personal paths found in the project files |
 
 ## GitHub
-**Uploaded on 2026-12-12** to a private repository: https://github.com/jomanahany/27-steel-defect-type-classifier
+**Uploaded on 2026-12-12** and made public at the owner's request: https://github.com/jomanahany/27-steel-defect-type-classifier
 
 Not included in the repository: the virtual environment, caches, the submission package, two large reference models that a script recreates, and the university's course PDFs.
 
@@ -52,4 +52,4 @@ Not included in the repository: the virtual environment, caches, the submission 
 ## Left for the author
 - Fill in the name, ID and supervisor on the report's title page.
 - Choose a code licence, if one is wanted.
-- The repository is private. Teammates and the supervisor need to be invited on GitHub to see it. Making it public is the owner's decision.
+- The repository is public: anyone can view and download it, only the owner can change it.

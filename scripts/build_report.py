@@ -214,6 +214,7 @@ def build():
             para.append(lines[i].strip()); i += 1
         p = doc.add_paragraph(); inline(p, " ".join(para))
     flush_list()
+    doc.core_properties.author = doc.core_properties.last_modified_by = "Project 27"
     doc.core_properties.title = "Steel Defect Type Classifier: Final Report"
     doc.core_properties.subject = "Machine Learning Project 27"
     doc.save(DOCX)

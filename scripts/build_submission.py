@@ -22,7 +22,7 @@ ZIP = ROOT / "submission" / f"{NAME}.zip"
 
 INCLUDE = [
     "README.md", "REQUIREMENTS_CHECKLIST.md", "FINAL_AUDIT.md", "PROJECT_STATUS.md", "DECISIONS.md",
-    "EXPERIMENT_LOG.md", "UI_REDESIGN.md", "FINAL_DELIVERY.md", "pytest.ini", "requirements.txt", "requirements-dev.txt", ".gitignore", ".streamlit/config.toml",
+    "EXPERIMENT_LOG.md", "UI_REDESIGN.md", "FINAL_DELIVERY.md", "pytest.ini", "packages.txt", "requirements.txt", "requirements-dev.txt", ".gitignore", ".streamlit/config.toml",
     "app", "src", "scripts", "tests", "notebooks", "data", "reports/final_report", "reports/demo",
     "reports/figures", "reports/tables", "reports/experiments", "reports/data_quality_report.md",
     "docs/METHODOLOGY.md", "docs/DEPLOYMENT.md", "docs/DEMO.md", "docs/screenshots",

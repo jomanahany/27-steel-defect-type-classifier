@@ -15,12 +15,12 @@ _Last updated: 2026-12-12 (SteelVision AI redesign)_
 | Final documentation and report | ✅ Complete |
 | Independent final audit | ✅ Approved by the user (`FINAL_AUDIT.md`) |
 | Submission package | ✅ Built (`submission/`), see below |
-| GitHub | ✅ Uploaded to a private repository |
+| GitHub | ✅ Uploaded, public (read-only for visitors) |
 | Streamlit Cloud | ⏳ Prepared, optional; needs the owner's account |
 
 ## Progress record (for resuming after an interruption)
 **Last completed step (2026-12-12):** redesign, demo video, report, package and final checks are done.
-**Uploaded** to a private GitHub repository: https://github.com/jomanahany/27-steel-defect-type-classifier
+**Uploaded** to a public GitHub repository: https://github.com/jomanahany/27-steel-defect-type-classifier
 **Next step:** the owner fills in the title page of the report.
 
 To resume:
@@ -28,7 +28,7 @@ To resume:
 2. If it passes, nothing was damaged. Continue with the next step above.
 3. Long computations do not start over: their results are cached in `reports/experiments/`, and the notebooks read them.
 
-**Which copy is the original:** this folder, on the computer named JC. A second version was rebuilt from the documents on another computer (DESKTOP-794515C) while this one was asleep. It has the same test results, but its code and model file are different (model SHA-256 `c55aed55…` there, `d983f8ff…` here). Do not copy files between the two.
+**Original version:** this repository, with model SHA-256 `d983f8ff…`. A second version was rebuilt from the documents (model SHA-256 `c55aed55…`); do not mix files between the two.
 
 ## Final model and results (unchanged since Phase 6)
 **Model:** tuned LightGBM with temperature scaling, saved as `models/lgbm_temperature.joblib` (sha256 `d983f8ff01…`).

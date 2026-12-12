@@ -20,12 +20,13 @@ The app opens at http://localhost:8501. Stop it with Ctrl+C.
 | Dependency file | `app/requirements.txt`, the app's runtime packages only (pinned to the versions that trained the model). Community Cloud looks for a dependency file in the entry point's folder before the repository root, so this lean file is used instead of the full research `requirements.txt`. |
 | Linux wheels | Every package and dependency in `app/requirements.txt` resolves to a ready-made Linux x86-64 wheel for Python 3.14 (`pip download --platform manylinux… --python-version 3.14 --only-binary=:all:`), so nothing has to be compiled during the build. |
 | Clean install | A new, empty virtual environment with only `app/requirements.txt` (plus pytest) passed all 38 app tests. These include the Streamlit page runs and the check that the saved model reproduces the reported test predictions. Tested on Windows; the Linux build itself can only be confirmed by deploying. |
+| System library | `packages.txt` installs `libgomp1`, which LightGBM needs on Linux. |
 | Model file size | The deployed model is about 13 MB and versioned. The large reference models are in `.gitignore`. |
 | Secrets | The app needs none. `.streamlit/secrets.toml` is ignored anyway. |
 | Config | `.streamlit/config.toml`: dark SteelVision theme, viewer toolbar, 20 MB upload limit, no usage statistics. |
 
 ## 3. Put the project on GitHub (your account, your decision)
-**Done on 2026-12-12:** the project is in the private repository https://github.com/jomanahany/27-steel-defect-type-classifier. To upload later changes:
+**Done on 2026-12-12:** the project is in the public repository https://github.com/jomanahany/27-steel-defect-type-classifier. To upload later changes:
 ```powershell
 git add -A
 git commit -m "Describe the change"
