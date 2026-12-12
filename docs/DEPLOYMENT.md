@@ -19,7 +19,7 @@ The app opens at http://localhost:8501. Stop it with Ctrl+C.
 | Entry point | `app/streamlit_app.py`. It adds `src/` and `app/` to the import path itself, so it works from the repository root, which is where Community Cloud starts every app. |
 | Dependency file | `app/requirements.txt`, the app's runtime packages only (pinned to the versions that trained the model). Community Cloud looks for a dependency file in the entry point's folder before the repository root, so this lean file is used instead of the full research `requirements.txt`. |
 | Linux wheels | Every package and dependency in `app/requirements.txt` resolves to a ready-made Linux x86-64 wheel for Python 3.14 (`pip download --platform manylinux… --python-version 3.14 --only-binary=:all:`), so nothing has to be compiled during the build. |
-| Clean install | A new, empty virtual environment with only `app/requirements.txt` (plus pytest) passed all 38 app tests. These include the Streamlit page runs and the check that the saved model reproduces the reported test predictions. Tested on Windows; the Linux build itself can only be confirmed by deploying. |
+| Clean install | A new, empty virtual environment with only `app/requirements.txt` (plus pytest) passed all 38 app tests. These include the Streamlit page runs and the check that the saved model reproduces the reported test predictions. Tested on Windows; the Linux build was confirmed by the live deployment. |
 | System library | `packages.txt` installs `libgomp1`, which LightGBM needs on Linux. |
 | Model file size | The deployed model is about 13 MB and versioned. The large reference models are in `.gitignore`. |
 | Secrets | The app needs none. `.streamlit/secrets.toml` is ignored anyway. |
@@ -67,6 +67,8 @@ The steps below show how to set this up again on another computer or account.
 A licence is not included, because choosing one is your decision. Without a licence, others may view the code but not reuse it. The data set itself is CC BY 4.0 and is credited in `data/README.md`.
 
 ## 4. Deploy on Streamlit Community Cloud
+**Done on 2026-12-12:** https://steelvision-ai.streamlit.app/. Every push to `main` updates the app automatically. The steps below show how to deploy it again.
+
 1. Sign in at https://share.streamlit.io with your GitHub account. Allow access to the repository when asked; a private repository needs that permission.
 2. Choose **Create app**, then **Deploy a public app from GitHub** (or **Yup, I have an app**).
 3. Fill in the form:

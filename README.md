@@ -4,6 +4,8 @@
 
 SteelVision AI classifies each surface defect on a steel plate into one of **7 fault types** from **27 inspection measurements**, using the UCI *Steel Plates Faults* data (1,941 plates). Its probabilities are calibrated, every prediction is explained with SHAP, and uncertain plates go to a human inspector.
 
+**Open the live app:** https://steelvision-ai.streamlit.app/ (no account needed; the first visit after a quiet period can take a minute while it wakes up)
+
 ![SteelVision AI overview](docs/screenshots/overview.png)
 
 University Machine Learning project · Project 27 · complete and audited (see [FINAL_AUDIT.md](FINAL_AUDIT.md)).

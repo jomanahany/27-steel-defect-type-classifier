@@ -6,6 +6,7 @@ _Checked on 2026-12-12._
 | Item | Where |
 |---|---|
 | Redesigned app, six pages | `app/streamlit_app.py`; design and tests in `UI_REDESIGN.md` |
+| Live app, open to anyone | https://steelvision-ai.streamlit.app/ |
 | Screenshots of the running app | `docs/screenshots/` |
 | Demo video, 5 min 29 s, with captions | `reports/demo/Project27_Demo.mp4` |
 | Final report, 18 pages | `reports/final_report/FINAL_REPORT.pdf` and `.docx` |
@@ -32,6 +33,7 @@ The redesign touched the app, its theme, tests and documents. These stayed the s
 |---|---|
 | Automated tests | 50 of 50 passed (35 existing, 15 new) |
 | Browser checks of the running app in Microsoft Edge | 18 of 18 passed: prediction, SHAP for another fault, report download, invalid input, threshold, good and bad CSV files, controls on every page, reduced motion |
+| Live app on Streamlit Community Cloud | The same 18 browser checks passed on 2026-12-12, opened without an account |
 | Layouts | 1440, 820 and 390 pixels wide: no errors, no sideways scrolling |
 | Clean install | New environment with only `app/requirements.txt` and pytest: 38 of 38 app tests passed |
 | Notebooks | 6 of 6 executed, 79 of 79 code cells, 0 errors |
