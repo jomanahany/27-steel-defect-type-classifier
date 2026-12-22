@@ -1,0 +1,16 @@
+15:28:23  [extras] benchmark: started
+15:29:01  [extras] benchmark: finished in 38 s
+15:29:01  [extras] curves: started
+15:29:22  [extras] curves: finished in 21 s
+15:29:22  [extras] holdout: started
+15:30:02  [extras] holdout: finished in 40 s
+15:30:02  [extras] ablation: started
+15:30:20  [extras] ablation: finished in 18 s
+15:30:20  [extras] permutation: started
+15:30:53  [extras] permutation: finished in 32 s
+15:30:53  [extras] surrogate: started
+15:30:53  [extras] surrogate: finished in 1 s
+15:30:53  [extras] slices: started
+15:30:54  [extras] slices: finished in 1 s
+15:30:54  [extras] mcnemar: started
+15:30:54  [extras] mcnemar: finished in 0 s

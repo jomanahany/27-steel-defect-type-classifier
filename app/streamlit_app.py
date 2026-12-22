@@ -20,7 +20,7 @@ for p in (ROOT / "src", ROOT / "app"):
 
 from components import data, theme, ui  # noqa: E402
 from steel_defects import inference as I  # noqa: E402
-from views import batch, home, insights, performance, quality, studio  # noqa: E402
+from views import batch, compare, home, insights, performance, quality, strengths, studio  # noqa: E402
 
 st.set_page_config(page_title="SteelVision AI", page_icon=":material/layers:", layout="wide")
 theme.inject()
@@ -32,6 +32,8 @@ PAGES = {
     "Batch inspection": ("table_rows", "Batch queue", batch.render),
     "AI insights": ("neurology", "AI insights", insights.render),
     "Model and limitations": ("speed", "Model performance", performance.render),
+    "Model comparison": ("leaderboard", "Model comparison", compare.render),
+    "Strengths and weaknesses": ("rule", "Strengths & weaknesses", strengths.render),
     "Quality insights": ("factory", "Quality insights", quality.render),
 }
 
@@ -50,7 +52,7 @@ with st.sidebar:
 
 # Every page has its own slot. The slots of inactive pages are hidden by the stylesheet, so content of the page
 # being left never shows between the sections of the page being opened.
-slots = {k: st.container(key=f"{'on' if k == page else 'off'}_{k.split()[0].lower()}") for k in PAGES}
+slots = {k: st.container(key=f"{'on' if k == page else 'off'}_{k.lower().replace(' ', '_')}") for k in PAGES}
 with slots[page]:
     PAGES[page][2](art, threshold)
 ui.footer()

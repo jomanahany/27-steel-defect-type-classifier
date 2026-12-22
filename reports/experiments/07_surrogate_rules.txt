@@ -1,0 +1,67 @@
+|--- Log_X_Index <= 2.043
+|   |--- Pixels_Areas <= 23.000
+|   |   |--- Outside_X_Index <= 0.003
+|   |   |   |--- class: Stains
+|   |   |--- Outside_X_Index >  0.003
+|   |   |   |--- class: Stains
+|   |--- Pixels_Areas >  23.000
+|   |   |--- Length_of_Conveyer <= 1359.000
+|   |   |   |--- TypeOfSteel_A300 <= 0.500
+|   |   |   |   |--- Steel_Plate_Thickness <= 60.000
+|   |   |   |   |   |--- Edges_Y_Index <= 0.946
+|   |   |   |   |   |   |--- class: Other_Faults
+|   |   |   |   |   |--- Edges_Y_Index >  0.946
+|   |   |   |   |   |   |--- class: Bumps
+|   |   |   |   |--- Steel_Plate_Thickness >  60.000
+|   |   |   |   |   |--- Minimum_of_Luminosity <= 100.500
+|   |   |   |   |   |   |--- class: Other_Faults
+|   |   |   |   |   |--- Minimum_of_Luminosity >  100.500
+|   |   |   |   |   |   |--- class: Other_Faults
+|   |   |   |--- TypeOfSteel_A300 >  0.500
+|   |   |   |   |--- Steel_Plate_Thickness <= 75.000
+|   |   |   |   |   |--- Maximum_of_Luminosity <= 140.500
+|   |   |   |   |   |   |--- class: Z_Scratch
+|   |   |   |   |   |--- Maximum_of_Luminosity >  140.500
+|   |   |   |   |   |   |--- class: Pastry
+|   |   |   |   |--- Steel_Plate_Thickness >  75.000
+|   |   |   |   |   |--- Steel_Plate_Thickness <= 110.000
+|   |   |   |   |   |   |--- class: Bumps
+|   |   |   |   |   |--- Steel_Plate_Thickness >  110.000
+|   |   |   |   |   |   |--- class: Other_Faults
+|   |   |--- Length_of_Conveyer >  1359.000
+|   |   |   |--- Orientation_Index <= 0.496
+|   |   |   |   |--- Luminosity_Index <= 0.155
+|   |   |   |   |   |--- TypeOfSteel_A300 <= 0.500
+|   |   |   |   |   |   |--- class: Other_Faults
+|   |   |   |   |   |--- TypeOfSteel_A300 >  0.500
+|   |   |   |   |   |   |--- class: Bumps
+|   |   |   |   |--- Luminosity_Index >  0.155
+|   |   |   |   |   |--- X_Perimeter <= 10.500
+|   |   |   |   |   |   |--- class: K_Scatch
+|   |   |   |   |   |--- X_Perimeter >  10.500
+|   |   |   |   |   |   |--- class: K_Scatch
+|   |   |   |--- Orientation_Index >  0.496
+|   |   |   |   |--- Edges_Index <= 0.899
+|   |   |   |   |   |--- Empty_Index <= 0.431
+|   |   |   |   |   |   |--- class: Pastry
+|   |   |   |   |   |--- Empty_Index >  0.431
+|   |   |   |   |   |   |--- class: Other_Faults
+|   |   |   |   |--- Edges_Index >  0.899
+|   |   |   |   |   |--- Edges_Index <= 0.918
+|   |   |   |   |   |   |--- class: Dirtiness
+|   |   |   |   |   |--- Edges_Index >  0.918
+|   |   |   |   |   |   |--- class: Other_Faults
+|--- Log_X_Index >  2.043
+|   |--- X_Minimum <= 324.000
+|   |   |--- Square_Index <= 0.326
+|   |   |   |--- class: K_Scatch
+|   |   |--- Square_Index >  0.326
+|   |   |   |--- Minimum_of_Luminosity <= 66.000
+|   |   |   |   |--- Orientation_Index <= -0.654
+|   |   |   |   |   |--- class: K_Scatch
+|   |   |   |   |--- Orientation_Index >  -0.654
+|   |   |   |   |   |--- class: K_Scatch
+|   |   |   |--- Minimum_of_Luminosity >  66.000
+|   |   |   |   |--- class: K_Scatch
+|   |--- X_Minimum >  324.000
+|   |   |--- class: Other_Faults

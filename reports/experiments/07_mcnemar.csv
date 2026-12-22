@@ -1,0 +1,4 @@
+a,b,a_right_b_wrong,a_wrong_b_right,both_right,both_wrong,p_exact
+lgbm,rf,18,15,286,70,0.7283324808813632
+lgbm,logreg,46,26,258,59,0.02446090732832437
+rf,logreg,38,21,263,67,0.036343179957053884

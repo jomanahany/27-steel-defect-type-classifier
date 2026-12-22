@@ -43,8 +43,9 @@ def metrics(at):
 
 def test_every_page_renders(at):
     pages = at.sidebar.radio[0].options
-    assert len(pages) == 6
-    for page in ("Home", "Single plate", "Batch inspection", "AI insights", "Model and limitations", "Quality insights"):
+    assert len(pages) == 8
+    for page in ("Home", "Single plate", "Batch inspection", "AI insights", "Model and limitations", "Model comparison",
+                 "Strengths and weaknesses", "Quality insights"):
         open_page(at, page)
 
 
@@ -128,3 +129,13 @@ def test_quality_controls(at):
         assert not at.exception
     at.selectbox(key="qi_focus").set_value("Stains").run()
     assert not at.exception
+
+
+def test_extras_pages_controls(at):
+    """The two extended-analysis pages switch their views without errors."""
+    open_page(at, "Model comparison")
+    at.get("button_group")[0].set_value("Log loss").run()
+    assert not at.exception
+    open_page(at, "Strengths and weaknesses")
+    at.get("button_group")[0].set_value("Plate thickness").run()
+    assert not at.exception and "Strengths" in html(at)

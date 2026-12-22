@@ -30,6 +30,7 @@
 
 | 2026-12-11 | E16 | Submission checks: regression test for the explanation-class defect (35 tests pass); clean app-only virtual environment (23/23 app tests); Linux cp314 wheel resolution for app dependencies; recorded demo from live app; all 6 notebooks rebuilt (0 errors) | train (tests), sample batch (demo) | all pass; demo 4 min 47 s | `tests/test_app.py`, `reports/demo/`, `docs/DEPLOYMENT.md` |
 | 2026-12-12 | E17 | Interface redesign checks, no model work: 50 tests (35 existing, 15 new); 18 interaction checks in Microsoft Edge; six pages at 1440, 820 and 390 px; demo re-recorded | sample batch (app), saved result tables (display) | all pass; model SHA-256 unchanged (`d983f8ff01…`) | `tests/test_app_pages.py`, `UI_REDESIGN.md`, `reports/demo/` |
+| 2026-12-21 | E15 | Extended analysis (`scripts/run_extras.py`): 10 algorithms + dummy on the 15 primary folds; 30 single splits; learning curves (6 sizes); feature-group ablation; permutation importance (20 shuffles); surrogate trees (depth 1–10); accuracy by segment; McNemar | train (test only to describe the fixed model) | LightGBM first, 0.826, Friedman p < 0.001, CD 3.9; single split 0.78–0.87; removing production setting −0.078; permutation vs SHAP ρ 0.81; surrogate 76 % fidelity at depth 6 | `reports/experiments/07_*`, NB07 |
 
 Environment for E12–E14: as for E6–E11, plus shap 0.54.1 (`06_evaluation_plan.json`).
 

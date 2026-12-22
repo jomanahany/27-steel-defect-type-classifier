@@ -39,11 +39,28 @@ The app works on measurements that you supply. It does not look at images, and i
 - **Batch queue:** upload a CSV to have every row checked and classified. Each plate is auto-sorted or sent to the inspector, least confident first, and results can be downloaded. An example file is in `data/sample/sample_batch.csv`.
 - **AI insights:** global, per-fault and per-plate SHAP explanations.
 - **Model performance:** saved test results with confidence intervals, confusion matrix, calibration, and where the model should not be trusted.
+- **Model comparison:** ten algorithms on identical folds, Friedman and Nemenyi ranking, one split against cross-validation, F1 by fault and model, and what the model relies on (ablation and permutation importance).
+- **Strengths & weaknesses:** accuracy by group of plates (confidence, how common the production setting is, defect size, thickness, position, steel type, conveyor length, brightness), recall by fault and thickness, and the most common mistakes.
 - **Quality insights:** patterns in the historical data set.
 
 The design, its components and how it was tested are described in [UI_REDESIGN.md](UI_REDESIGN.md).
 
 **Demo video** (5 min 29 s, captions): [reports/demo/Project27_Demo.mp4](reports/demo/Project27_Demo.mp4)
+
+## Extended analysis (beyond the requirements)
+Notebook 07 and `scripts/run_extras.py` add the following, without changing the deployed model:
+- **Ten models compared** on the same 15 folds. LightGBM ranks first (macro-F1 0.826). Friedman p < 0.001, Nemenyi critical difference 3.9 ranks. McNemar on the test predictions: LightGBM vs Random Forest p = 0.73.
+- **Cross-validation before and after.** Thirty single 80/20 splits put LightGBM anywhere from 0.78 to 0.87; the 5 × 3 cross-validation mean has a standard error of about 0.005. Learning curves are still rising, so more data would help.
+- **More explainable AI.** Feature-group ablation, permutation importance (Spearman 0.81 with SHAP), a surrogate decision tree (76 % fidelity at depth 6) and a t-SNE map of the SHAP explanations.
+- **Where the model is strong and weak.** Accuracy by confidence, setting frequency, size, thickness, position, steel type, conveyor length and brightness, in cross-validation and on the test set.
+
+| Model comparison | Strengths & weaknesses |
+|---|---|
+| ![Model comparison](docs/screenshots/model-comparison.png) | ![Strengths and weaknesses](docs/screenshots/strengths-weaknesses.png) |
+
+![Where the model is strong and weak](reports/figures/07_slices.png)
+
+Rebuild: `.venv\Scripts\python scripts\run_extras.py` (about 5 minutes), then `.venv\Scripts\python scripts\build_notebook_07.py`.
 
 ## Architecture
 ```mermaid
@@ -72,7 +89,7 @@ SHAP describes the model, not physical causes.
 |---|---|
 | Final report | [reports/final_report/FINAL_REPORT.pdf](reports/final_report/FINAL_REPORT.pdf) · [.docx](reports/final_report/FINAL_REPORT.docx) · [.md source](reports/final_report/FINAL_REPORT.md) |
 | Demo video (5 min 29 s, captions) | [reports/demo/Project27_Demo.mp4](reports/demo/Project27_Demo.mp4) · how it was made: [reports/demo/README.md](reports/demo/README.md) |
-| Notebooks 01–06 (executed) | [notebooks/](notebooks/) |
+| Notebooks 01–07 (executed; 07 is the extended analysis) | [notebooks/](notebooks/) |
 | Trained pipeline | [models/lgbm_temperature.joblib](models/) + [model_card.json](models/model_card.json) |
 | App | [app/streamlit_app.py](app/streamlit_app.py) · design: [UI_REDESIGN.md](UI_REDESIGN.md) |
 | Delivery summary · audit · decisions · experiment log · requirements | [FINAL_DELIVERY.md](FINAL_DELIVERY.md) · [FINAL_AUDIT.md](FINAL_AUDIT.md) · [DECISIONS.md](DECISIONS.md) · [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) · [REQUIREMENTS_CHECKLIST.md](REQUIREMENTS_CHECKLIST.md) |
@@ -94,7 +111,7 @@ Online deployment (GitHub and Streamlit Community Cloud) is described step by st
 ```
 To check the whole project at once (files, model, packages, notebooks, links, secrets and tests), run `.venv\Scripts\python scripts\check_project.py`.
 
-There are 50 tests:
+There are 51 tests:
 - **Metrics:** checked against scikit-learn.
 - **Data handling:** split integrity, and preprocessing that learns only from training folds.
 - **Model integrity:** the saved model reproduces the reported test predictions exactly.
@@ -128,10 +145,10 @@ data/                raw/ (UCI files, untouched), processed/ (fixed split), samp
 docs/                METHODOLOGY.md, DEPLOYMENT.md, DEMO.md, screenshots/
 models/              lgbm_temperature.joblib (deployed), model_card.json, known_settings.json, feature_ranges.csv
 notebooks/           01 Data inspection · 02 EDA · 03 Preprocessing & validation · 04 Baselines ·
-                     05 Optimisation & calibration · 06 Final evaluation & explainability
+                     05 Optimisation & calibration · 06 Final evaluation & explainability · 07 Extended analysis
 reports/             final_report/, demo/, figures/, tables/, experiments/ (cached results)
 scripts/             build_notebooks.py, run_phase5.py, run_phase6.py, build_report.py, make_demo_video.py,
-                     capture_screenshots.py, build_submission.py, check_project.py
+                     capture_screenshots.py, build_submission.py, check_project.py, run_extras.py, build_notebook_07.py
 src/steel_defects/   config, data, eda, plotting, features, validation, models, evaluation, tuning, inference
 tests/               test_evaluation.py, test_app.py, test_app_pages.py
 ```

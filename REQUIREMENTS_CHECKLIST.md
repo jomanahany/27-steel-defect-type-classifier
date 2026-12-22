@@ -99,5 +99,13 @@ Sources: `docs/university/ML_Project_Ideas.pdf` (entry #27) and `docs/university
 | ☑ | Baseline/tuned comparison, error analysis, reliability, XAI | M | NB04–NB06; `reports/final_report/FINAL_REPORT.md` |
 | ☑ | Saved model, working app, launch guide, short demo | M | `models/lgbm_temperature.joblib`; `app/`; `docs/DEPLOYMENT.md`; demo video `reports/demo/Project27_Demo.mp4` (recorded from the running app, synthetic narration, captions) |
 
+## Extras suggested by the teaching assistant (not required)
+| | Requirement | Type | Evidence |
+|---|---|---|---|
+| ☑ | Explainable AI beyond SHAP: ablation, permutation importance, surrogate tree, SHAP map | X | NB07 §3; report §11.3 |
+| ☑ | Cross-validation compared with a single split (before/after); learning curves | X | NB07 §2; report §11.2 |
+| ☑ | Many models compared with several methods (10 algorithms, Friedman + Nemenyi, per-fault F1, ROC/PR, McNemar) | X | NB07 §1; report §11.1; app *Model comparison* |
+| ☑ | Dashboard of where the model is good and bad | X | app *Strengths & weaknesses*; NB07 §4; report §11.4 |
+
 ## Not specified in the university PDFs
 Deadline · report format/length · team size · demo format · grading weights. These must be confirmed with the course; none has been assumed.

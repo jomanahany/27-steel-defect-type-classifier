@@ -4,7 +4,7 @@
 
 **Course:** Machine Learning, university project (Project 27)
 **Author:** [Student name] · **Student ID:** [ID] · **Supervisor:** [Name]
-**Date:** 11 December 2026
+**Date:** 21 December 2026
 **Data:** UCI *Steel Plates Faults* (dataset 198, Semeion Research Center, 2010), CC BY 4.0
 
 ---
@@ -411,6 +411,45 @@ The Streamlit application, named **SteelVision AI** (`app/streamlit_app.py`), lo
 
 Both weaknesses are measured, reported and handled in the application rather than hidden.
 
+## 11. Going further: extra analysis
+Suggested by the teaching assistant and done in `scripts/run_extras.py` and notebook 07. **Nothing in this section changes the deployed model**, its features, calibration or threshold. The test set is used only to describe the fixed model.
+
+### 11.1 Comparing ten models
+Ten algorithms were trained on the same 15 folds and the same 23 features: LightGBM, soft voting (LightGBM + Random Forest + SVM), Random Forest, Extra Trees, SVM, k-NN, an MLP, Logistic Regression, a decision tree and Naive Bayes, plus a dummy floor.
+
+- LightGBM is first (macro-F1 0.826, mean rank 1.5). Soft voting 0.818 (p = 0.35 against LightGBM), Random Forest 0.793, Extra Trees 0.789, SVM 0.781, the others 0.63–0.75.
+- Friedman test p < 0.001; Nemenyi critical difference 3.9 ranks. LightGBM, soft voting, Random Forest and Extra Trees form the top group.
+- Every model finds Z_Scratch, K_Scatch and Stains easy and Pastry, Bumps and Other_Faults hard; about 10 % of training plates are wrong for all six strongest models.
+- ROC-AUC exceeds 0.90 for every class, but average precision is only 0.71 (Pastry) and 0.74 (Bumps).
+- McNemar on the test predictions: LightGBM vs Random Forest p = 0.73; both beat Logistic Regression (p = 0.024, 0.036).
+
+![Ten models in cross-validation](../figures/07_benchmark.png)
+![Mean ranks and critical difference](../figures/07_critical_difference.png)
+
+### 11.2 Cross-validation: before and after
+- Thirty single 80/20 splits put LightGBM anywhere from 0.78 to 0.87; the cross-validation standard error is about 0.005. Random Forest matched LightGBM in only 3 % of single splits.
+- Learning curves: LightGBM rises from 0.61 (10 % of the data) to 0.83 and is still rising; Logistic Regression plateaus early (high bias).
+
+![Single splits against cross-validation](../figures/07_holdout_vs_cv.png)
+![Learning curves](../figures/07_learning_curves.png)
+
+### 11.3 More explainable AI
+- **Ablation:** without the production setting macro-F1 falls by 0.078 (Z_Scratch −0.26); without position by 0.032 (Dirtiness −0.10); size, luminosity and shape can each be removed at almost no cost because correlated features replace them.
+- **Permutation importance** agrees with SHAP (Spearman 0.81). Shuffled as groups: production setting −0.24, shape −0.21, size −0.11.
+- **Surrogate tree:** a depth-6 tree (23 rules) agrees with the model on 76 % of test plates.
+- **SHAP map (t-SNE):** Z_Scratch, K_Scatch and Stains form separate islands; Bumps, Other_Faults and Pastry share one region, where almost all errors are.
+
+![Ablation by class](../figures/07_ablation_per_class.png)
+![Permutation importance](../figures/07_permutation.png)
+![SHAP map](../figures/07_shap_map.png)
+
+### 11.4 Where the model is good and where it is not
+- **Strong:** largest 25 % of defects (96 % correct), defects near the strip edge (90 %), frequent production settings (87 %), thin plates (86 %), predictions with ≥ 90 % confidence (99 %, on 39 % of plates).
+- **Weak:** plates 81–150 thick (66–69 %), rare settings (68 %; test 61 %) and unseen ones (test 58 %), A300 steel (75 %), small defects (73 %), predictions with 40–60 % confidence (52 %).
+- The app's new **Model comparison** and **Strengths & weaknesses** pages show these results.
+
+![Accuracy by group](../figures/07_slices.png)
+
 ## References
 1. Buscema, M., Terzi, S., & Tastle, W. (2010). *Steel Plates Faults* [Data set]. UCI Machine Learning Repository. https://doi.org/10.24432/C5J88N
 2. Ke, G., Meng, Q., Finley, T., et al. (2017). LightGBM: A highly efficient gradient boosting decision tree. *Advances in Neural Information Processing Systems 30*.
@@ -424,7 +463,7 @@ Both weaknesses are measured, reported and handled in the application rather tha
 ## Appendix A. Deliverables
 | Item | Location |
 |---|---|
-| Notebooks 01–06 (executed) | `notebooks/` |
+| Notebooks 01–07 (executed) | `notebooks/` |
 | Source code | `src/steel_defects/`, `scripts/` |
 | Final model and model card | `models/lgbm_temperature.joblib`, `models/model_card.json` |
 | Application | `app/streamlit_app.py` (launch: `.venv\Scripts\streamlit run app\streamlit_app.py`) |

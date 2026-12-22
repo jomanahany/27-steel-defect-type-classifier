@@ -1,0 +1,63 @@
+segment,value,fault,n,recall
+Steel type,A300,Pastry,39,0.5128205128205128
+Steel type,A300,Z_Scratch,137,0.9781021897810219
+Steel type,A300,Dirtiness,9,0.5555555555555556
+Steel type,A300,Bumps,222,0.8198198198198198
+Steel type,A300,Other_Faults,214,0.5841121495327103
+Steel type,A400,Pastry,87,0.7624521072796935
+Steel type,A400,Z_Scratch,15,0.6222222222222222
+Steel type,A400,K_Scatch,313,0.9531416400425985
+Steel type,A400,Stains,58,0.9425287356321839
+Steel type,A400,Dirtiness,35,0.819047619047619
+Steel type,A400,Bumps,99,0.5286195286195287
+Steel type,A400,Other_Faults,324,0.8189300411522634
+Plate thickness,61-80,Pastry,23,0.7101449275362319
+Plate thickness,61-80,Z_Scratch,135,0.9925925925925926
+Plate thickness,61-80,Dirtiness,8,0.625
+Plate thickness,61-80,Bumps,137,0.8321167883211679
+Plate thickness,61-80,Other_Faults,152,0.5745614035087719
+Plate thickness,>150,Pastry,13,0.5128205128205128
+Plate thickness,>150,Z_Scratch,9,0.8518518518518519
+Plate thickness,>150,Bumps,20,0.2
+Plate thickness,>150,Other_Faults,116,0.8936781609195402
+Plate thickness,≤40,Pastry,28,0.8214285714285714
+Plate thickness,≤40,Z_Scratch,6,0.2777777777777778
+Plate thickness,≤40,K_Scatch,311,0.9528403001071811
+Plate thickness,≤40,Dirtiness,11,0.9393939393939394
+Plate thickness,≤40,Bumps,67,0.6716417910447762
+Plate thickness,≤40,Other_Faults,160,0.7833333333333333
+Plate thickness,101-150,Pastry,17,0.6470588235294118
+Plate thickness,101-150,Other_Faults,36,0.7685185185185185
+Plate thickness,41-60,Pastry,18,0.6296296296296297
+Plate thickness,41-60,Stains,58,0.9425287356321839
+Plate thickness,41-60,Bumps,56,0.8273809523809523
+Plate thickness,41-60,Other_Faults,28,0.5476190476190477
+Plate thickness,81-100,Pastry,27,0.6666666666666666
+Plate thickness,81-100,Dirtiness,20,0.9166666666666666
+Plate thickness,81-100,Bumps,37,0.6396396396396397
+Plate thickness,81-100,Other_Faults,46,0.6739130434782609
+Defect size (area),large,Pastry,58,0.8390804597701149
+Defect size (area),large,Z_Scratch,48,0.9444444444444444
+Defect size (area),large,K_Scatch,15,0.5555555555555556
+Defect size (area),large,Dirtiness,13,0.6923076923076923
+Defect size (area),large,Bumps,89,0.6853932584269663
+Defect size (area),large,Other_Faults,165,0.7858585858585858
+Defect size (area),small,Pastry,34,0.5882352941176471
+Defect size (area),small,Z_Scratch,38,0.8947368421052632
+Defect size (area),small,K_Scatch,12,0.6111111111111112
+Defect size (area),small,Dirtiness,13,0.9230769230769231
+Defect size (area),small,Bumps,129,0.8062015503875969
+Defect size (area),small,Other_Faults,158,0.6666666666666666
+Defect size (area),largest 25%,Pastry,16,0.9166666666666666
+Defect size (area),largest 25%,Z_Scratch,21,1.0
+Defect size (area),largest 25%,K_Scatch,267,0.9962546816479401
+Defect size (area),largest 25%,Dirtiness,5,0.8
+Defect size (area),largest 25%,Bumps,10,0.5
+Defect size (area),largest 25%,Other_Faults,69,0.8840579710144928
+Defect size (area),smallest 25%,Pastry,18,0.16666666666666666
+Defect size (area),smallest 25%,Z_Scratch,45,0.9555555555555556
+Defect size (area),smallest 25%,K_Scatch,19,0.8771929824561403
+Defect size (area),smallest 25%,Stains,58,0.9425287356321839
+Defect size (area),smallest 25%,Dirtiness,13,0.6666666666666666
+Defect size (area),smallest 25%,Bumps,93,0.6917562724014337
+Defect size (area),smallest 25%,Other_Faults,146,0.6461187214611872

@@ -1,0 +1,22 @@
+{
+  "friedman_chi2": 138.5090909090909,
+  "friedman_p": 8.514464188658855e-25,
+  "k": 11,
+  "n_folds": 15,
+  "nemenyi_cd": 3.897983093578911,
+  "mean_ranks": {
+    "LightGBM": 1.467,
+    "Soft voting (LGBM + RF + SVM)": 1.733,
+    "Random Forest": 3.667,
+    "Extra Trees": 3.867,
+    "SVM (RBF kernel)": 4.533,
+    "k-Nearest Neighbours": 6.4,
+    "Neural network (MLP)": 7.4,
+    "Logistic Regression": 7.8,
+    "Decision Tree": 8.2,
+    "Naive Bayes": 9.933,
+    "Dummy (stratified)": 11.0
+  },
+  "oracle_accuracy_top3": 0.8653350515463918,
+  "all_top_wrong_share": 0.10438144329896908
+}
