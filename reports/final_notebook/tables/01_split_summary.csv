@@ -1,0 +1,9 @@
+Fault,test,train,All,test_pct
+Pastry,32,126,158,20.3
+Z_Scratch,38,152,190,20.0
+K_Scatch,78,313,391,19.9
+Stains,14,58,72,19.4
+Dirtiness,11,44,55,20.0
+Bumps,81,321,402,20.1
+Other_Faults,135,538,673,20.1
+All,389,1552,1941,20.0

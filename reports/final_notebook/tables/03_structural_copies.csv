@@ -1,0 +1,5 @@
+feature,exact_function_of,max_abs_error
+TypeOfSteel_A400,1 - TypeOfSteel_A300,0.0
+LogOfAreas,log10(Pixels_Areas),5.498979338813825e-05
+X_Maximum,X_Minimum + 10**Log_X_Index  (checked as |log10(X_Max - X_Min) - Log_X_Index|),5.360095282891386e-05
+Y_Maximum,Y_Minimum + 10**Log_Y_Index  (checked as |log10(Y_Max - Y_Min) - Log_Y_Index|),5.386105575411193e-05

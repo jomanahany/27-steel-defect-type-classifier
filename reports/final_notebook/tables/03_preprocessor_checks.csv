@@ -1,0 +1,7 @@
+kind,feature_set,n_features_out,nan_or_inf,max|mean| train fold,max|mean| val fold,values unchanged
+linear,full,27,0,6.183611237880002e-16,0.1392367694616737,
+linear,reduced,23,0,6.183611237880002e-16,0.1392367694616737,
+linear,reduced_eng,25,0,6.183611237880002e-16,0.1392367694616737,
+tree,full,27,0,,,True
+tree,reduced,23,0,,,True
+tree,reduced_eng,25,0,,,True

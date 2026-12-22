@@ -1,0 +1,8 @@
+Fault,count,percent,imbalance_ratio_vs_largest
+Pastry,158,8.14,4.26
+Z_Scratch,190,9.79,3.54
+K_Scatch,391,20.14,1.72
+Stains,72,3.71,9.35
+Dirtiness,55,2.83,12.24
+Bumps,402,20.71,1.67
+Other_Faults,673,34.67,1.0

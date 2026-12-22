@@ -1,0 +1,8 @@
+model,variant,repeat_0,repeat_1,repeat_2
+lgbm,baseline,0.8139,0.8271,0.8115
+lgbm,tuned_best,0.8263,0.8265,0.8201
+logreg,baseline,0.7186,0.7356,0.7234
+logreg,tuned_1se,0.7148,0.7344,0.7188
+logreg,tuned_best,0.7339,0.7078,0.7255
+rf,baseline,0.7927,0.7904,0.7976
+rf,tuned_best,0.8003,0.7999,0.7906
