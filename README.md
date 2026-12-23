@@ -89,7 +89,8 @@ SHAP describes the model, not physical causes.
 |---|---|
 | Final report | [reports/final_report/FINAL_REPORT.pdf](reports/final_report/FINAL_REPORT.pdf) · [.docx](reports/final_report/FINAL_REPORT.docx) · [.md source](reports/final_report/FINAL_REPORT.md) |
 | Demo video (5 min 29 s, captions) | [reports/demo/Project27_Demo.mp4](reports/demo/Project27_Demo.mp4) · how it was made: [reports/demo/README.md](reports/demo/README.md) |
-| Notebooks 01–07 (executed; 07 is the extended analysis) | [notebooks/](notebooks/) |
+| **Final project notebook** (executed; the whole project in one file, from the raw data to the final model, SHAP and the extended analysis) | [notebooks/Final_Project_Notebook.ipynb](notebooks/Final_Project_Notebook.ipynb) · its figures and tables: [reports/final_notebook/](reports/final_notebook/) |
+| Notebooks 01–07, one per phase (executed; 07 is the extended analysis) | [notebooks/](notebooks/) |
 | Trained pipeline | [models/lgbm_temperature.joblib](models/) + [model_card.json](models/model_card.json) |
 | App | [app/streamlit_app.py](app/streamlit_app.py) · design: [UI_REDESIGN.md](UI_REDESIGN.md) |
 | Delivery summary · audit · decisions · experiment log · requirements | [FINAL_DELIVERY.md](FINAL_DELIVERY.md) · [FINAL_AUDIT.md](FINAL_AUDIT.md) · [DECISIONS.md](DECISIONS.md) · [EXPERIMENT_LOG.md](EXPERIMENT_LOG.md) · [REQUIREMENTS_CHECKLIST.md](REQUIREMENTS_CHECKLIST.md) |
@@ -144,9 +145,10 @@ app/                 streamlit_app.py, views/ (pages), components/ (design syste
 data/                raw/ (UCI files, untouched), processed/ (fixed split), sample/ (example batch)
 docs/                METHODOLOGY.md, DEPLOYMENT.md, DEMO.md, screenshots/
 models/              lgbm_temperature.joblib (deployed), model_card.json, known_settings.json, feature_ranges.csv
-notebooks/           01 Data inspection · 02 EDA · 03 Preprocessing & validation · 04 Baselines ·
+notebooks/           Final_Project_Notebook (the whole project in one file) ·
+                     01 Data inspection · 02 EDA · 03 Preprocessing & validation · 04 Baselines ·
                      05 Optimisation & calibration · 06 Final evaluation & explainability · 07 Extended analysis
-reports/             final_report/, demo/, figures/, tables/, experiments/ (cached results)
+reports/             final_report/, final_notebook/ (figures and tables of the final notebook), demo/, figures/, tables/, experiments/ (cached results)
 scripts/             build_notebooks.py, run_phase5.py, run_phase6.py, build_report.py, make_demo_video.py,
                      capture_screenshots.py, build_submission.py, check_project.py, run_extras.py, build_notebook_07.py
 src/steel_defects/   config, data, eda, plotting, features, validation, models, evaluation, tuning, inference

@@ -3,7 +3,7 @@
 ## An explainable, calibrated multiclass model and quality-control application for steel-plate surface faults
 
 **Course:** Machine Learning, university project (Project 27)
-**Author:** [Student name] · **Student ID:** [ID] · **Supervisor:** [Name]
+**Team:** Team 27
 **Date:** 21 December 2026
 **Data:** UCI *Steel Plates Faults* (dataset 198, Semeion Research Center, 2010), CC BY 4.0
 
